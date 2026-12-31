@@ -564,7 +564,7 @@ INF-AC-040 — (بخش ۸.۲) TLS در مسیر localhost و LAN به‌صورت
 
 INF-AC-041 — (بخش ۷.۳) پیش از انتخاب و تثبیت فناوری ذخیره‌سازی، ADR مقایسه گزینه‌ها با معیارهای transaction/isolation، الگوی reader/writer، durability و crash recovery، migration، backup/restore، رمزنگاری/مدیریت کلید، حذف داده، سازگاری Windows و Python 3.13/3.14/3.15، معماری‌های هدف، مجوز، نگهداری و هزینه عملیاتی ثبت شود. تصمیم باید گزینه‌های ردشده و trade-offها را توضیح دهد و با نمونه عمودی end-to-end و failure injection روی ماتریس هدف تأیید شود؛ تا پیش از شواهد کافی وضعیت `OPEN` است و هیچ فناوری صرفاً از روی مثال‌های سند مصوب نیست. (مالک: §7.3)
 INF-AC-042 — topology واقعی processها باید در گراف‌های معماری §4.3 و inventory قابل‌ردیابی ثبت شود: شناسه مؤلفه و instance، نقش، مالک پاسخ‌گو، والد OS (در صورت وجود)، supervisor مسئول lifecycle و مرجع بیرونی lifecycle برای root process به‌صورت مستقل و بدون فرض یکسان‌بودن، وابستگی‌ها، state/resource ownership، health/readiness و سیاست restart. برای processهای فرزند، کنترل process tree و جلوگیری از orphan پس از exit/crash والد با آزمون اثبات شود؛ شروع هم‌زمان و رقابت برای منابع انحصاری نیز پوشش داده شوند. هویت اجرایی و privilege تابع کنترل‌های §8.1 و INF-AC-005 است و در این معیار دوباره سنجیده نمی‌شود. انتخاب process boundary و ابزار مدیریت process tree، از جمله Windows Job Object، فقط با ADR و شواهد ماتریس هدف پذیرفته است؛ هیچ ابزار خاصی پیش‌فرض نیست. (مالک: §4.4 و §5)
-INF-AC-043 — هر کانال IPC واقعی باید قرارداد نسخه‌دار و قابل‌آزمون شامل owner دو سمت، endpoint/scope، framing، encoding/schema، serialization مجاز، سقف اندازه/نرخ/اتصال، request/correlation ID، deadline/timeout/cancellation و خطاها داشته باشد. آزمون مثبت/منفی باید پیام ناقص، بزرگ، ناشناخته و ناسازگار، قطع/اتصال مجدد و پاسخ دیررس/نامرتبط را پوشش دهد؛ در صورت وجود replay protection در سطح transport، nonce/sequence و رد پیام replayشده نیز آزموده شود. این معیار صحت اثر جانبی تکراری یا business idempotency را نمی‌سنجد؛ آن موضوع در INF-AC-017 است. پیاده‌سازی و آزمون peer authentication، ACL/SD و authorization طبق INF-AC-005 و §8.1 انجام می‌شود. انتخاب transport فقط با ADR و threat model ثبت‌شده پذیرفته است. (مالک قرارداد: §4.4؛ امنیت: §8.1)
+INF-AC-043 — هر کانال IPC واقعی باید قرارداد نسخه‌دار و قابل‌آزمون شامل owner دو سمت، endpoint/scope، framing، encoding/schema، serialization مجاز، سقف اندازه/نرخ/اتصال، request/correlation ID، deadline/timeout/cancellation و خطاها داشته باشد. آزمون مثبت/منفی باید پیام ناقص، بزرگ، ناشناخته و ناسازگار، قطع/اتصال مجدد و پاسخ دیررس/نامرتبط را پوشش دهد؛ در صورت وجود replay protection در سطح transport، nonce/sequence و رد پیام replayشده نیز آزموده شود. این معیار صحت اثر جانبی تکراری یا business idempotency را نمی‌سنجد؛ آن موضوع در INF-AC-017 است. پیاده‌سازی و آزمون peer authentication، ACL/SD و authorization طبق INF-AC-005 و §8.1 انجام می‌شود. انتخاب transport فقط با ADR و threat model ثبت‌شده پذیرفته است. (مالک: §4.4؛ کنترل امنیتی: §8.1)
 INF-AC-044 — supervision و چرخه عمر process/service باید با آزمون شروع/توقف تکراری، shutdown مرحله‌ای و deadline کلی، توقف فرزندان، بستن IPC/handle، مشاهده exit code، escalation کنترل‌شده، crash والد/فرزند/supervisor و restart-loop، تفکیک خروج عادی از crash، توقف restart در خطاهای غیرقابل‌بازیابی و آشکارسازی وضعیت نیازمند مداخله را اثبات کند. آزمون یکپارچه باید نشان دهد supervisor به‌ترتیب صحیح توقف taskها و پایدارسازی داده را به مالکان §10.3 و §7 واگذار/هماهنگ می‌کند؛ صحت cancellation task و durability داده به‌ترتیب فقط در INF-AC-038 و INF-AC-021/INF-AC-035 سنجیده می‌شوند. پس از پایان shutdown هیچ child یتیم یا resource تحت مالکیت رهاشده باقی نماند؛ خاتمه اجباری و عملیات نیمه‌تمام باید آشکار و قابل‌ممیزی باشند. (مالک: §5؛ هماهنگی: §7 و §10.3)
 INF-AC-045 — پیکربندی runtime باید schema/type/range/version و منبع/اولویت مشخص داشته باشد؛ پیکربندی نامعتبر یا ناشناخته رد شود، اعتبارسنجی کامل پیش از اعمال انجام گیرد و تغییر مجموعه تنظیمات از دید مصرف‌کننده اتمیک باشد. رفتار reload، restart-required، deprecated setting و rollback باید با آزمون مثبت/منفی اثبات شود؛ مقدار secret نباید در خروجی تشخیصی ظاهر شود. (مالک: §6)
 INF-AC-046 — چرخه عمر secret شامل ایجاد/دریافت، نگهداری در مخزن امن سیستم‌عامل یا سازوکار هم‌سطح، کنترل دسترسی، استفاده حداقلی، چرخش، ابطال و بازیابی کنترل‌شده باید با آزمون دسترسی مجاز/غیرمجاز اثبات شود؛ secret نباید در کد، config عادی، Git، log، trace، dump یا گزارش خطا افشا شود. (مالک: §8.1)
@@ -607,26 +607,26 @@ INF-AC-047 — خطای storage شامل permission denied، disk full، file/da
 - شواهد secret store، ACL/privilege processها و منابع حساس، چرخه چرخش/ابطال secret و آزمون دسترسی مجاز/غیرمجاز؛
 - شواهد کنترل دسترسی و تمامیت audit trail، آزمون عدم افشای اسرار و کنترل cardinality/حجم metrics و traces.
 
-### ۱۴.۵. مشاهده‌پذیری و عملیات پنل وب
+### ۱۴.۵. مشاهده‌پذیری و گزارش عملیاتی
 
 - schema و نمونه پالایش‌شده log/error/audit، فرهنگ error codeها و نگاشت سطح شدت به مقصد؛
 - سیاست retention/rotation/overflow و نتایج آزمون پرشدن دیسک، خرابی مقصد لاگ، قطع ناگهانی و بازیابی؛
+- نتایج کنترل cardinality/حجم metrics و traces، هم‌بستگی رخدادها و عدم افشای اسرار؛
+- رخدادهای process/service lifecycle با process-instance correlation، زمان ایجاد process، parent/supervisor، startup/readiness، علت خروج و restart؛ مقادیر حساس command line/environment باید حذف یا پالایش شده باشند.
+
+### ۱۴.۶. شواهد پنل وب و دسترسی شبکه محلی
+
 - نمودار معماری پنل وب، مرزهای اعتماد، مسیر مرورگر تا API و سرویس‌های مجاز، تنظیمات bind/port/firewall و ماتریس دسترسی LAN/Wi‑Fi؛ snapshot قواعد Firewall و نتایج دسترسی مجاز/غیرمجاز پس از نصب، ارتقا و حذف؛
 - نتایج آزمون مرورگر دسکتاپ و موبایل (Android/iPhone)، احراز هویت و KDF در صورت کاربرد، نشست و session fixation/replay، مجوز سمت سرور، CORS/CSP/CSRF/XSS/clickjacking، Origin/Host/DNS rebinding، cache/referrer، rate limit، درخواست بزرگ/کند و عدم دسترسی از مبدأ خارج از دامنه؛
 - شواهد HTTPS/اعتماد گواهی برای localhost و هر نوع کلاینت LAN به‌صورت جداگانه، ADR مدل اعتماد، fingerprint تأییدشده، ماتریس trust store مرورگر/سیستم‌عامل، SAN و زنجیره گواهی، آزمون ساعت نادرست و دستگاه مجاز/غیرمجاز، حفاظت کلید خصوصی، تمدید/تعویض/ابطال/حذف اعتماد، رد گواهی نامعتبر بدون HTTP fallback، عدم انتشار عمومی، audit اقدامات مدیریتی، و fault test قطع شبکه/توقف وب‌سرور و استقلال هسته.
 
+### ۱۴.۷. شواهد تکمیلی مرز فرایند و مالکیت داده
 
-### ۱۴.۶. شواهد معماری، مالکیت داده و زنجیره تأمین
+این گروه فقط شواهد اختصاصی فرایند و داده را فهرست می‌کند؛ شواهد عمومی معماری، امنیت، زنجیره تأمین و آزمون در بخش‌های ۱۴.۲ تا ۱۴.۴ باقی می‌مانند:
 
-این گروه شواهد مکمل بخش‌های ۱۴.۲ تا ۱۴.۴ را یک‌جا جمع می‌کند و جایگزین آن‌ها نیست:
-
-- گراف‌های جداگانه import/package/runtime/data-flow/lifecycle/resource و ثبت یال‌های وابستگی با مالک، دلیل و قرارداد؛
-- inventory توپولوژی process و مالک supervisor، قراردادهای IPC و نسخه آن‌ها، ACL/peer identity، نمونه پالایش‌شده رخدادهای start/ready/stop/crash/restart با process-instance correlation، نتایج آزمون framing/اندازه/قطع اتصال، process-tree cleanup، crash/restart و graceful/forced shutdown؛
-- خروجی خام و قابل‌بازتولید کنترل معماری، شامل نسخه ابزار، فرمان، commit SHA، استثناها و نتیجه CI؛
+- inventory توپولوژی process و مالک supervisor، قراردادهای IPC و نسخه آن‌ها، نمونه پالایش‌شده رخدادهای start/ready/stop/crash/restart با process-instance correlation، نتایج آزمون framing/اندازه/قطع اتصال، process-tree cleanup، crash/restart و graceful/forced shutdown؛
 - ثبت مالکیت داده و data lineage، schema version، طبقه‌بندی حساسیت، مرجع حقیقت و ماتریس دسترسی؛
-- نتایج آزمون هم‌زمانی، crash consistency، reconciliation، cancellation/deadline، retry و dead-letter؛
-- SBOM، گزارش vulnerability و license audit، build provenance/attestation و زنجیره actionهای CI؛
-- ماتریس کنترل‌های OWASP ASVS با نسخه/سطح انتخاب‌شده، شناسه requirement، applicability، روش آزمون و شواهد.
+- نگاشت هر artifact آزمون process/IPC و داده به شناسه معیار پذیرش، commit SHA، محیط اجرا و oracle نتیجه.
 
 ## ۱۵. وابستگی‌ها و مرز ارتباط با دفترچه‌های دیگر
 
