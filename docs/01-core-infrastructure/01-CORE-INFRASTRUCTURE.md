@@ -99,12 +99,12 @@
 |---|---|---|
 | §2 | اصول سراسری و قواعد حاکمیت زیرساخت | پیاده‌سازی تخصصی هر حوزه؛ مالک آن حوزه در §3 تا §12 |
 | §3 | ماتریس محیط هدف و سازگاری Windows/Python | انتخاب و اجرای ابزار ساخت (§11)، کیفیت کد (§12)، نصب‌کننده و عملیات محصولی خارج از این دفترچه |
-| §4 | لایه‌ها، قراردادها، state و جهت وابستگی | durability و migration فیزیکی (§7)، lifecycle عمومی process (§5)، semantics task/retry (§10.3)، امنیت تخصصی پنل (§8.2) |
+| §4 | لایه‌ها، قراردادها، جهت وابستگی و مرز مالکیت state بین ماژول‌ها؛ §4.2 مالک تعیین owner و مرز تراکنش در سطح Application است | مرجع حقیقت و مدل پایدار داده، schema ذخیره‌سازی و lifecycle داده (§7)؛ durability/migration فیزیکی (§7)، lifecycle عمومی process (§5)، semantics task/retry (§10.3)، امنیت تخصصی پنل (§8.2) |
 | §5 | lifecycle برنامه/process/service، supervision و ترتیب shutdown | semantics task و retry (§10.3)، durability داده و migration (§7)، هویت/ACL امنیتی (§8.1) |
 | §6 | schema، منبع، اولویت، validation و اعمال config عمومی runtime | معنای تنظیمات تخصصی هر قابلیت نزد مالک همان قابلیت؛ secret و ACL (§8.1) |
-| §7 | داده پایدار محصول، مرجع حقیقت زیرساختی، schema/migration، durability، backup/restore و حذف | log/audit storage (§9.3–§9.4)، مدل دامنه‌ای تخصصی در دفترچه مالک قابلیت، lifecycle process (§5) |
+| §7 | مرجع حقیقت داده پایدار محصول، مالکیت و lineage داده، schema persistence، migration، durability، backup/restore و حذف داده محصول | مالکیت state موقت/درحال‌اجرای بین ماژول‌ها و مرز تراکنش Application (§4.2)؛ ذخیره، چرخش و retention خود log/audit (§9.3–§9.4)؛ مدل دامنه‌ای تخصصی در دفترچه مالک قابلیت؛ lifecycle process (§5) |
 | §8 | کنترل‌های امنیتی مشترک، trust، secret، identity/authorization زیرساختی و امنیت پنل محلی | منطق دامنه‌ای تخصصی و مجوزهای تجاری در دفترچه مالک آن قابلیت؛ قرارداد عمومی بین‌ماژولی (§4) |
-| §9 | قرارداد و دوام log/event/error/audit/metrics/trace | مالکیت داده محصول و حذف آن (§7)، منطق تصمیم خطای دامنه‌ای نزد مالک قابلیت، امنیت ACL/secret (§8) |
+| §9 | قرارداد، تولید/انتقال، ذخیره، چرخش، retention و تمامیت log/event/error/audit/metrics/trace | مالکیت و معنای داده محصول، lineage آن و تصمیم درباره مجازبودن افشای آن به telemetry (§7.1)؛ امنیت ACL/secret و مجوز دسترسی (§8)؛ منطق تصمیم خطای دامنه‌ای نزد مالک قابلیت |
 | §10 | صف، stream، worker، workload، منابع، backpressure، task delivery و retry | process supervision و ترتیب خاموشی (§5)، مالکیت state/تراکنش بین‌ماژولی (§4.2)، durability داده (§7) |
 | §11 | dependency، lock، build، SBOM، provenance و زنجیره تأمین | امنیت runtime و ACL (§8)، کیفیت و قواعد کد (§12)، انتخاب معماری قابلیت‌ها (§4) |
 | §12 | استاندارد کد، typing، lint/type checking و anti-patternها | معماری و مالکیت ماژول (§4)، طراحی آزمون تخصصی و اجرای شواهد هر معیار نزد مالک آن؛ قرارداد گزارش شواهد (§14) |
