@@ -407,6 +407,9 @@
 - برای عملیات غیرقابل‌لغو یا دارای اثر جانبی، نقطه لغوپذیری و نتیجه احتمالی پس از درخواست لغو صریح باشد؛ وضعیت نامعلوم به شکست یا موفقیت قطعی تعبیر نشود.
 - پیام/کار durable دارای شناسه، وضعیت دریافت/اجرا/تکمیل، تعداد تلاش، علت شکست و سیاست dead-letter یا توقف کنترل‌شده باشد؛ اگر صف فقط حافظه‌ای است این محدودیت صریح باشد.
 - retry شامل طبقه‌بندی خطای retryable، سقف تلاش، backoff، jitter، deadline کلی و جلوگیری از retry storm باشد.
+- مالکیت retry باید در هر مسیر درخواست صریح و ترجیحاً در یک لایه مشخص باشد؛ retry مستقل و تودرتو در چند لایه بدون بودجه سراسری/هماهنگ ممنوع است، زیرا تعداد تلاش‌ها می‌تواند به‌صورت ضربی افزایش یابد.
+- برای هر عملیات و در صورت نیاز هر process/service، retry budget محدود بر اساس تعداد یا نرخ تلاش تعریف شود؛ با اتمام بودجه، retry جدید متوقف و خطای کنترل‌شده به caller بازگردانده شود.
+- در وضعیت overload یا پاسخ صریح عدم ظرفیت، retry نباید فشار را تشدید کند؛ رفتار باید با سیگنال overload، deadline و سیاست load shedding هماهنگ باشد.
 - ترتیب و fairness فقط در محدوده واقعی تضمین شوند؛ ترتیب سراسری بین workerهای موازی فرض نشود.
 - starvation، deadlock، livelock، thread/task leak و shutdown با task فعال با آزمون زمان‌بندی و fault injection بررسی شوند.
 
@@ -418,6 +421,7 @@
 
 - ابزار مدیریت وابستگی پروژه `uv` باشد؛ نسخه ابزار و روش نصب/اجرا باید مستند و قابل‌بازتولید شود.
 - فایل‌های تعریف وابستگی و lock باید منبع حقیقت مشخص داشته باشند؛ تغییر lock فقط از مسیر کنترل‌شده انجام شود.
+- وابستگی‌های runtime باید از گروه‌های توسعه، آزمون، lint، type-check و build تفکیک شوند؛ ابزارهای صرفاً توسعه‌ای نباید ناخواسته وارد محیط یا artefact اجرایی شوند. گروه‌بندی باید با استاندارد dependency groups در Python Packaging و رفتار واقعی ابزار انتخاب‌شده سازگار باشد؛ lockfile نیز باید محیط/گروه‌های موردنیاز را بدون ابهام بازتولید کند.
 - وابستگی مستقیم و انتقالی، ابزار ساخت، ابزار آزمون، دارایی و کد اقتباسی باید در یک ثبت کنترل‌شده در همین مخزن ثبت شوند.
 - پیش از افزودن هر وابستگی یا اقتباس، نیاز واقعی، جایگزین‌ها، سازگاری Python/Windows، امنیت، نگهداری، مجوز و هزینه عملیاتی ارزیابی شود.
 - وجود بسته در مخزن عمومی یا محبوبیت آن به‌تنهایی دلیل انتخاب نیست.
@@ -502,6 +506,7 @@
 36. امنیت پنل مطابق نسخه و سطح هدف انتخاب‌شده از OWASP ASVS و threat model محلی ارزیابی شود؛ کنترل‌های قابل‌اعمال دارای شناسه آزمون، نتیجه مثبت/منفی و شواهد باشند.
 37. inventory وابستگی، SBOM، آسیب‌پذیری، مجوز، provenance و زنجیره CI برای نسخه/artefact دقیق ثبت شده باشد؛ جزء ناشناخته یا یافته حل‌نشده PASS نیست.
 38. لغو، deadline، وضعیت task، retry، dead-letter، idempotency، backpressure، starvation و shutdown با worker/provider واقعی یا نمونه مستقل آزموده شوند؛ تضمین‌های ادعاشده با سطح تحویل و آزمون متناظر سازگار باشند.
+39. retry در مسیرهای چندلایه با آزمون شمارش تلاش اثبات شود: مالک retry، سقف و بودجه، رفتار اتمام بودجه، عدم retry در خطای دائمی/overload و جلوگیری از تکثیر ضربی درخواست‌ها باید قابل‌اندازه‌گیری باشند.
 
 ## ۱۴. شواهد الزامی برای گزارش مرحله
 
@@ -614,6 +619,7 @@
 | [deptry](https://github.com/deptry/deptry) | کشف dependency تعریف‌نشده، استفاده‌نشده یا در گروه اشتباه | ابزار کمکی؛ جایگزین گراف runtime و بررسی دستی نیست. |
 | [pip-audit](https://github.com/pypa/pip-audit) و [Python Packaging Advisory Database](https://github.com/pypa/advisory-database) | شناسایی آسیب‌پذیری شناخته‌شده dependencyها و خروجی ماشین‌خوان/SBOM | نبود advisory به معنی بی‌خطر بودن بسته نیست. |
 | [SLSA Provenance](https://slsa.dev/spec/v1.2/provenance) | ردیابی source و فرایند تولید artefact | چارچوب تدریجی؛ هیچ سطحی بدون شواهد ادعا نمی‌شود. |
+| [Google SRE — Addressing Cascading Failures](https://sre.google/sre-book/addressing-cascading-failures/) و [Production Services Best Practices](https://sre.google/sre-book/service-best-practices/) | overload، load shedding، retry budget، backoff و jitter | اصول عملیاتی متناسب با معماری محلی؛ اعداد و آستانه‌ها فقط با workload واقعی تعیین می‌شوند. |
 | [OpenTelemetry — Library Design](https://opentelemetry.io/docs/concepts/instrumentation/libraries/) و [Context Propagation](https://opentelemetry.io/docs/languages/python/propagation/) | جداسازی API از SDK، مالکیت پیکربندی telemetry در برنامه میزبان و انتقال context بین مرزهای اجرا | الگوی معماری مشاهده‌پذیری؛ نصب SDK/exporter و انتخاب مقصد اختیاری و تابع نیاز، حریم خصوصی و اجرای local-first است. |
 | [Python Packaging User Guide](https://packaging.python.org/en/latest/) و [cookiecutter-uv](https://github.com/osprey-oss/cookiecutter-uv) | packaging، uv، lock، CI، Ruff و type checking | فقط الگوهای مرتبط بررسی می‌شوند؛ template عمومی جایگزین تصمیم معماری Windows/local-first نیست. |
 
