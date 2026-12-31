@@ -624,7 +624,7 @@ INF-AC-047 — خطای storage شامل permission denied، disk full، file/da
 
 این گروه فقط شواهد اختصاصی فرایند و داده را فهرست می‌کند؛ شواهد عمومی معماری، امنیت، زنجیره تأمین و آزمون در بخش‌های ۱۴.۲ تا ۱۴.۴ باقی می‌مانند:
 
-- inventory توپولوژی process و مالک supervisor، قراردادهای IPC و نسخه آن‌ها، نمونه پالایش‌شده رخدادهای start/ready/stop/crash/restart با process-instance correlation، نتایج آزمون framing/اندازه/قطع اتصال، process-tree cleanup، crash/restart و graceful/forced shutdown؛
+- inventory توپولوژی process و مالک supervisor، قراردادهای IPC و نسخه آن‌ها، نمونه پالایش‌شده رخدادهای start/ready/stop/crash/restart با process-instance correlation، نتایج آزمون framing/اندازه/سقف هم‌زمانی/handshake و ناسازگاری نسخه، قطع/اتصال مجدد، close/drain، رد دسترسی شبکه‌ای ناخواسته، process-tree cleanup، crash/restart و graceful/forced shutdown؛
 - ثبت مالکیت داده و data lineage، schema version، طبقه‌بندی حساسیت، مرجع حقیقت و ماتریس دسترسی؛
 - نگاشت هر artifact آزمون process/IPC و داده به شناسه معیار پذیرش، commit SHA، محیط اجرا و oracle نتیجه.
 
