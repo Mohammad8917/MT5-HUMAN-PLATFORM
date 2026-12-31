@@ -586,7 +586,7 @@ INF-AC-017 — semantics تحویل task/پیام در سطح عملیات، ide
 INF-AC-018 — جداسازی خرابی، circuit breaker، rate limit و bulkhead در نقاط انتخاب‌شده با سناریوهای fault injection اثبات شوند. (مالک: §10)
 INF-AC-019 — منابع CPU/RAM/GPU/VRAM/I/O، سقف هم‌زمانی و latency با workload نماینده و محیط ثبت‌شده اندازه‌گیری شوند؛ هدف‌های عددی و حاشیه ایمنی مستند باشند. (مالک: §10)
 INF-AC-020 — streamها در برابر backpressure، overflow، قطع producer/consumer و لغو آزموده شوند. (مالک: §10.2)
-INF-AC-021 — durability و crash recovery داده پایدار در برابر crash برنامه، توقف process، crash سیستم‌عامل و قطع برق در محدوده تضمین‌شده storage اثبات شوند؛ backup/restore و سازگاری snapshot در INF-AC-035 سنجیده می‌شوند. (مالک: §7)
+INF-AC-021 — durability و crash recovery داده پایدار در برابر crash برنامه، توقف process، crash سیستم‌عامل و قطع برق در محدوده تضمین‌شده storage اثبات شوند. برای هر دسته داده پایدار و سناریوی بازیابی، اهداف RPO/RTO باید بر پایه نیاز واقعی تعیین و پیش از پذیرش تصویب شوند؛ تا زمان تصویب، تصمیم `OPEN` و مقدار `UNSPECIFIED` باقی می‌ماند و این معیار `PASS` نمی‌شود. پس از تصویب، آزمون بازیابی باید نشان دهد RPO/RTO اندازه‌گیری‌شده در حدود هدف مصوب قرار دارند. backup/restore و سازگاری snapshot در INF-AC-035 سنجیده می‌شوند. (مالک: §7)
 INF-AC-022 — metrics، logs و traces در شرایط بار و خطا قابل‌هم‌بستگی باشند، cardinality و حجم آن‌ها کنترل شود و اطلاعات محرمانه افشا نکنند. (مالک: §9.5)
 INF-AC-023 — نبود GPU یا خرابی provider محاسباتی اختیاری نباید مسیرهای پایه و ایمن محلی را مختل کند؛ استقلال از اینترنت و AI در INF-AC-013 سنجیده می‌شود. (مالک: §10)
 INF-AC-024 — طبقه‌بندی خطا، error code، زنجیره علت، پالایش داده حساس، گزارش امن کاربر، گروه‌بندی خطاهای تکراری و پیوند گزارش به وضعیت عملیات با آزمون‌های خطا اثبات شوند. (مالک: §9.2)
@@ -646,7 +646,7 @@ INF-AC-048 — Python پایدار 3.13، 3.14 و 3.15 باید در هر ترک
 ### ۱۴.۳. تاب‌آوری، ظرفیت و بازیابی
 
 - ADR انتخاب storage شامل گزینه‌های بررسی‌شده/ردشده، workload و benchmark، failure modeها، trade-offها، مسیر مهاجرت/خروج و نتیجه نمونه عمودی end-to-end؛
-- inventory مالکیت و lineage داده برای همه دسته‌ها، مرجع حقیقت، schema/version، مبدأ/مقصد، مجوز خواندن/نوشتن، retention/deletion و backup scope؛ همراه با نتایج آزمون مثبت/منفی انطباق جریان و دسترسی و اجرای سیاست نگهداری/حذف (INF-AC-034)؛
+- نتایج عملیاتی بازیابی و backup/restore باید به backup scope ثبت‌شده در inventory داده §14.7 متصل باشند؛ جزئیات مالکیت، lineage، جریان، دسترسی، retention و deletion در §14.7 مرجع یگانه دارند (INF-AC-034)؛
 - نتایج سناریوهای خرابی، بازیابی و محدودیت منابع؛
 - نتایج fault injection برای permission denied، disk full، storage unavailable و corruption، همراه با اثبات عدم اعلام موفقیت کاذب و مسیر recovery؛
 - نتایج benchmark و پروفایل منابع همراه با مشخصات محیط، workload، warm-up، مدت اجرا و محدودیت‌های اندازه‌گیری؛
@@ -668,7 +668,7 @@ INF-AC-048 — Python پایدار 3.13، 3.14 و 3.15 باید در هر ترک
 - schema و نمونه پالایش‌شده log/error/audit، فرهنگ error codeها و نگاشت سطح شدت به مقصد؛
 - سیاست retention/rotation/overflow و نتایج آزمون پرشدن دیسک، خرابی مقصد لاگ، قطع ناگهانی و بازیابی؛
 - نتایج کنترل cardinality/حجم metrics و traces، هم‌بستگی رخدادها و عدم افشای اسرار؛
-- رخدادهای process/service lifecycle با process-instance correlation، زمان ایجاد process، parent/supervisor، startup/readiness، علت خروج و restart؛ مقادیر حساس command line/environment باید حذف یا پالایش شده باشند.
+- نمونه و schema رخدادهای process/service lifecycle با process-instance correlation، زمان ایجاد process، parent/supervisor، startup/readiness، علت خروج و restart؛ مقادیر حساس command line/environment باید حذف یا پالایش شده باشند. این بخش مرجع یگانه شواهد telemetry رخداد است؛ §14.7 به توپولوژی و آزمون‌های کنترلی process می‌پردازد.
 
 ### ۱۴.۶. شواهد پنل وب و دسترسی شبکه محلی
 
@@ -680,8 +680,8 @@ INF-AC-048 — Python پایدار 3.13، 3.14 و 3.15 باید در هر ترک
 
 این گروه فقط شواهد اختصاصی فرایند و داده را فهرست می‌کند؛ شواهد عمومی معماری، امنیت، زنجیره تأمین و آزمون در بخش‌های ۱۴.۲ تا ۱۴.۴ باقی می‌مانند:
 
-- inventory توپولوژی process و مالک supervisor/مرجع بیرونی lifecycle، قراردادهای IPC و نسخه آن‌ها، ADR مرز process و transport در صورت کاربرد، نمونه پالایش‌شده رخدادهای start/ready/stop/crash/restart با process-instance correlation، نتایج آزمون framing/اندازه/سقف هم‌زمانی/handshake و ناسازگاری نسخه، deadline/cancellation/typed errors، قطع/اتصال مجدد، close/drain، رد دسترسی شبکه‌ای ناخواسته، process-tree cleanup، crash/restart و graceful/forced shutdown؛
-- ثبت مالکیت داده و data lineage، schema version، طبقه‌بندی حساسیت، مرجع حقیقت و ماتریس دسترسی؛
+- inventory توپولوژی process و مالک supervisor/مرجع بیرونی lifecycle، قراردادهای IPC و نسخه آن‌ها، ADR مرز process و transport در صورت کاربرد، نتایج آزمون framing/اندازه/سقف هم‌زمانی/handshake و ناسازگاری نسخه، deadline/cancellation/typed errors، قطع/اتصال مجدد، close/drain، رد دسترسی شبکه‌ای ناخواسته، process-tree cleanup، crash/restart و graceful/forced shutdown؛ نمونه رخدادهای telemetry و process-instance correlation فقط در §14.5 نگهداری می‌شوند؛
+- inventory یگانه مالکیت و lineage داده برای همه دسته‌ها: مالک دامنه‌ای، مرجع حقیقت، schema/version، طبقه‌بندی حساسیت، مبدأ/مقصد و جریان کامل (از جمله log، dump، backup، export و provider ثالث در صورت کاربرد)، خواننده/نویسنده مجاز، retention، deletion و backup scope؛ همراه با ماتریس دسترسی و نتایج آزمون مثبت/منفی انطباق جریان، دسترسی و اجرای سیاست retention/deletion (INF-AC-034)؛
 - نگاشت هر artifact آزمون process/IPC و داده به شناسه معیار پذیرش، commit SHA، محیط اجرا و oracle نتیجه.
 
 ## ۱۴.۸. ماتریس پاسخگویی معیارها و حداقل شواهد
@@ -710,7 +710,7 @@ INF-AC-048 — Python پایدار 3.13، 3.14 و 3.15 باید در هر ترک
 | INF-AC-018 | §10 | §5، §8.1، §9 | سناریوهای fault injection و شواهد جداسازی خرابی |
 | INF-AC-019 | §10 | §3، §5، §9 | گزارش workload و اندازه‌گیری CPU/RAM/GPU/VRAM/I/O و latency |
 | INF-AC-020 | §10.2 | §5، §10.1 | آزمون stream برای backpressure، overflow و قطع producer/consumer |
-| INF-AC-021 | §7 | §5، §7.1، §7.2 | گزارش crash recovery با سناریوهای توقف و قطع برق کنترل‌شده |
+| INF-AC-021 | §7 | §5، §7.1، §7.2 | گزارش crash recovery با سناریوهای توقف/قطع برق و اندازه‌گیری RPO/RTO در برابر اهداف مصوب؛ تا تصویب اهداف، وضعیت BLOCKED/OPEN |
 | INF-AC-022 | §9.5 | §9.1 تا §9.4 | خروجی metrics/log/trace و آزمون cardinality و پالایش |
 | INF-AC-023 | §10 | §2، §5 | آزمون نبود GPU/خرابی provider اختیاری و سلامت مسیر پایه |
 | INF-AC-024 | §9.2 | §8.1، §9.1، §9.3 | نمونه خطاهای طبقه‌بندی‌شده و آزمون پالایش/گروه‌بندی |
@@ -796,7 +796,7 @@ INF-AC-048 — Python پایدار 3.13، 3.14 و 3.15 باید در هر ترک
 | فناوری نگهداری secret | `OPEN` | انتخاب مخزن امن سیستم‌عامل یا سازوکار هم‌سطح پس از ارزیابی دسترسی، حفاظت کلید، rotation/revocation، بازیابی و سازگاری Windows؛ پیش از ذخیره secret واقعی. |
 | ماتریس مرورگر پنل وب | `OPEN` | تعیین مرورگر/نسخه و سیستم‌عامل کلاینت‌های دسکتاپ و موبایل و اجرای آزمون دسترسی، TLS، نشست و امنیت روی همان ترکیب‌ها؛ پیش از ادعای سازگاری پنل. |
 | مدل احراز هویت پنل محلی | `OPEN` | انتخاب و مستندسازی روش ورود/اتصال دستگاه، چرخه عمر credential/session، بازیابی دسترسی و threat model؛ پیش از فعال‌سازی عملیات مدیریتی از مرورگر. اگر احراز هویت مبتنی بر رمز محلی انتخاب شود، الزامات KDF و حفاظت verifier در §8.2.2 لازم است. |
-| اهداف RPO/RTO | `OPEN` | تعیین نیاز واقعی کسب‌وکار و داده، سپس اندازه‌گیری و آزمون recovery/restore؛ تا آن زمان عددی ادعا یا در قرارداد عملیاتی فرض نشود. |
+| اهداف RPO/RTO | `OPEN` | معیار پذیرش مرتبط: INF-AC-021. تعیین نیاز واقعی کسب‌وکار و داده، سپس اندازه‌گیری و آزمون recovery/restore؛ تا تصویب اهداف، INF-AC-021 در وضعیت BLOCKED می‌ماند و هیچ عددی ادعا یا در قرارداد عملیاتی فرض نمی‌شود. |
 | مرز process و transport IPC | `CONDITIONAL` | ابتدا نیاز واقعی جداسازی process اثبات شود؛ فقط در صورت انتخاب مرز مستقل، ADR topology و transport و آزمون امنیت/کارایی/lifecycle لازم است. اگر مرز مستقل لازم نیست، نبود IPC تصمیم معتبر است. |
 | مدل اجرای Windows service | `CONDITIONAL` | برای هر مؤلفه مشخص شود interactive، background process یا Windows service است؛ فقط در صورت انتخاب service، قرارداد SCM، هویت و ACL سرویس و آزمون نصب/توقف لازم است. |
 
