@@ -611,7 +611,7 @@ INF-AC-047 — خطای storage شامل permission denied، disk full، file/da
 
 - schema و نمونه پالایش‌شده log/error/audit، فرهنگ error codeها و نگاشت سطح شدت به مقصد؛
 - سیاست retention/rotation/overflow و نتایج آزمون پرشدن دیسک، خرابی مقصد لاگ، قطع ناگهانی و بازیابی؛
-- نمودار معماری پنل وب، مرزهای اعتماد، مسیر مرورگر تا API و سرویس‌های مجاز، تنظیمات bind/port/firewall و ماتریس دسترسی LAN/Wi‑Fi؛
+- نمودار معماری پنل وب، مرزهای اعتماد، مسیر مرورگر تا API و سرویس‌های مجاز، تنظیمات bind/port/firewall و ماتریس دسترسی LAN/Wi‑Fi؛ snapshot قواعد Firewall و نتایج دسترسی مجاز/غیرمجاز پس از نصب، ارتقا و حذف؛
 - نتایج آزمون مرورگر دسکتاپ و موبایل (Android/iPhone)، احراز هویت و KDF در صورت کاربرد، نشست و session fixation/replay، مجوز سمت سرور، CORS/CSP/CSRF/XSS/clickjacking، Origin/Host/DNS rebinding، cache/referrer، rate limit، درخواست بزرگ/کند و عدم دسترسی از مبدأ خارج از دامنه؛
 - شواهد HTTPS/اعتماد گواهی برای localhost و هر نوع کلاینت LAN به‌صورت جداگانه، ADR مدل اعتماد، fingerprint تأییدشده، ماتریس trust store مرورگر/سیستم‌عامل، SAN و زنجیره گواهی، آزمون ساعت نادرست و دستگاه مجاز/غیرمجاز، حفاظت کلید خصوصی، تمدید/تعویض/ابطال/حذف اعتماد، رد گواهی نامعتبر بدون HTTP fallback، عدم انتشار عمومی، audit اقدامات مدیریتی، و fault test قطع شبکه/توقف وب‌سرور و استقلال هسته.
 
