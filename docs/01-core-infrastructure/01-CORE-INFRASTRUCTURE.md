@@ -348,6 +348,9 @@
 - سامانه مشاهده‌پذیری باید محدودیت حجم، نمونه‌برداری، retention و رفتار در شرایط فشار داشته باشد تا خودش منبع خرابی نشود.
 - سلامت logger و مسیر ذخیره‌سازی گزارش باید قابل‌پایش باشد؛ شکست، افت، تأخیر یا پرشدن بافر باید به شکل محدود و بدون وابستگی بازگشتی به logger معیوب آشکار شود.
 - هم‌بستگی log/trace/metric باید با شناسه‌ها و زمان‌بندی سازگار انجام شود؛ هم‌بستگی نباید به معنی تضمین ترتیب سراسری رخدادها باشد.
+- قرارداد ابزارپذیری مشاهده‌پذیری باید از پیاده‌سازی و مقصد خروجی جدا باشد: کتابخانه‌ها و اجزای قابل‌استفاده مجدد فقط به API پایدار telemetry وابسته شوند؛ نصب و پیکربندی SDK، پردازشگرها و exporterها در مالکیت برنامه میزبان و Composition Root باشد.
+- نبود SDK یا غیرفعال‌بودن telemetry نباید اجرای قابلیت اصلی را مختل کند؛ مسیر بدون telemetry باید معتبر، کم‌هزینه و بدون خطای جانبی باشد. شکست exporter یا مقصد گزارش نباید عملیات حیاتی را متوقف یا به‌صورت بازگشتی بار/خطای نامحدود ایجاد کند.
+- context هم‌بستگی trace باید در مرزهای async، thread و process مطابق قرارداد انتقال همان مرز منتشر و بازیابی شود؛ شناسه‌های trace/span جایگزین هویت، مجوز یا شناسه پایدار عملیات نیستند و نباید داده شخصی یا محرمانه حمل کنند.
 
 ## ۱۰. هم‌زمانی، صف‌ها و محدودیت منابع
 
@@ -611,6 +614,7 @@
 | [deptry](https://github.com/deptry/deptry) | کشف dependency تعریف‌نشده، استفاده‌نشده یا در گروه اشتباه | ابزار کمکی؛ جایگزین گراف runtime و بررسی دستی نیست. |
 | [pip-audit](https://github.com/pypa/pip-audit) و [Python Packaging Advisory Database](https://github.com/pypa/advisory-database) | شناسایی آسیب‌پذیری شناخته‌شده dependencyها و خروجی ماشین‌خوان/SBOM | نبود advisory به معنی بی‌خطر بودن بسته نیست. |
 | [SLSA Provenance](https://slsa.dev/spec/v1.2/provenance) | ردیابی source و فرایند تولید artefact | چارچوب تدریجی؛ هیچ سطحی بدون شواهد ادعا نمی‌شود. |
+| [OpenTelemetry — Library Design](https://opentelemetry.io/docs/concepts/instrumentation/libraries/) و [Context Propagation](https://opentelemetry.io/docs/languages/python/propagation/) | جداسازی API از SDK، مالکیت پیکربندی telemetry در برنامه میزبان و انتقال context بین مرزهای اجرا | الگوی معماری مشاهده‌پذیری؛ نصب SDK/exporter و انتخاب مقصد اختیاری و تابع نیاز، حریم خصوصی و اجرای local-first است. |
 | [Python Packaging User Guide](https://packaging.python.org/en/latest/) و [cookiecutter-uv](https://github.com/osprey-oss/cookiecutter-uv) | packaging، uv، lock، CI، Ruff و type checking | فقط الگوهای مرتبط بررسی می‌شوند؛ template عمومی جایگزین تصمیم معماری Windows/local-first نیست. |
 
 **قاعده انتخاب و اقتباس:** منابع این جدول مرجع فنی‌اند، نه وابستگی اجباری پروژه و نه تأیید کپی کامل مخزن. فقط الگوی مشخصی که یک الزام این دفترچه را پوشش دهد، پس از تطبیق با معماری Windows/local-first، نسخه‌های Python هدف، نگهداری، امنیت و مجوز قابل‌پذیرش است. ابزارهایی مانند Import Linter، deptry و pip-audit صرفاً نامزد ارزیابی‌اند و تا زمان تصمیم مستند، وابستگی مصوب محسوب نمی‌شوند. متن، کد یا فایل پیکربندی ثالث بدون بررسی مجوز همان نسخه/فایل، notice/attribution و تعهدات مشتق‌سازی وارد مخزن نمی‌شود.
