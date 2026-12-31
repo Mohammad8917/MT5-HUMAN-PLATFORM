@@ -524,7 +524,7 @@ INF-AC-013 — قطع AI یا نبود اینترنت، قابلیت‌های پ
 INF-AC-014 — هیچ معیار پذیرشی با سند، فایل یا تست اجرا‌نشده PASS اعلام نشود. (مالک: §14)
 INF-AC-015 — قرارداد provider و workload شامل lifecycle، health، capability، deadline، cancellation، resource quota و خطاهای نوع‌دار باشد و با provider آزمایشی مستقل آزموده شود. (مالک: §10.1)
 INF-AC-016 — صف‌ها و جریان‌ها در فشار، پرشدن ظرفیت، consumer کند، لغو، restart و shutdown کنترل‌شده آزموده شوند. (مالک: §10)
-INF-AC-017 — semantics تحویل پیام، idempotency، deduplication و ترتیب دقیقاً مطابق تضمین اعلام‌شده آزموده شوند؛ سطح تحویل و محدوده ترتیب باید صریح باشد و تضمین اثبات‌نشده `UNPROVEN` است. سیاست retry در INF-AC-039 سنجیده می‌شود. (مالک: §10)
+INF-AC-017 — semantics تحویل پیام، idempotency و deduplication دقیقاً مطابق تضمین اعلام‌شده آزموده شوند؛ مالک و دامنه idempotency key، مدت نگهداری deduplication، رفتار درخواست تکراری و نتیجه نامعلوم پس از قطع/crash، سطح تحویل و محدوده ترتیب باید صریح باشند. ادعای exactly-once یا هر تضمین اثبات‌نشده `UNPROVEN` است؛ سیاست retry در INF-AC-039 سنجیده می‌شود. (مالک: §10.3)
 INF-AC-018 — جداسازی خرابی، circuit breaker، rate limit و bulkhead در نقاط انتخاب‌شده با سناریوهای fault injection اثبات شوند. (مالک: §10)
 INF-AC-019 — منابع CPU/RAM/GPU/VRAM/I/O، سقف هم‌زمانی و latency با workload نماینده و محیط ثبت‌شده اندازه‌گیری شوند؛ هدف‌های عددی و حاشیه ایمنی مستند باشند. (مالک: §10)
 INF-AC-020 — streamها در برابر backpressure، overflow، قطع producer/consumer و لغو آزموده شوند. (مالک: §10.2)
