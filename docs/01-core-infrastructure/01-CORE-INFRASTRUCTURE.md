@@ -603,6 +603,7 @@ INF-AC-048 — Python پایدار 3.13، 3.14 و 3.15 باید در هر ترک
 - ماتریس provider/workload و نتایج lifecycle، capability، isolation و failure injection؛
 - نتایج آزمون فشار، soak، backpressure، starvation و shutdown؛
 - شواهد durability، تمامیت backup/restore و بازیابی پس از crash؛
+- اهداف RPO/RTO برای هر دسته داده/سناریوی بازیابی، مبنای نیازسنجی و نتیجه آزمون؛ اگر هنوز تعیین نشده‌اند، وضعیت `UNSPECIFIED` و دلیل/شرط زمان تعیین باید ثبت شود و هیچ عدد ضمنی فرض نشود؛
 - فهرست تضمین‌های واقعی صف/پیام/stream و آزمون متناظر هر تضمین.
 
 ### ۱۴.۴. امنیت و زنجیره تأمین
