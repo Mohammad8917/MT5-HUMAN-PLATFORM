@@ -579,20 +579,23 @@ INF-AC-047 — خطای storage شامل permission denied، disk full، file/da
 ### ۱۴.۱. هویت نسخه و بازتولیدپذیری
 
 - branch و commit SHA دقیق؛
-- نسخه Python، Windows، معماری و ابزارهای اجراشده؛
+- نسخه دقیق Python، Windows/feature release، edition، build، معماری و ابزارهای اجراشده؛
+- ماتریس پشتیبانی محصول شامل ترکیب‌های مجاز/غیرمجاز Windows، وضعیت lifecycle رسمی، دلیل ورود/خروج، تاریخ آخرین بازبینی منبع و نتیجه آزمون واقعی هر ترکیب؛
 - فهرست فایل‌ها و اجزای بررسی‌شده؛
 - فرمان دقیق ساخت، نصب و آزمون؛
 - read-back فایل‌ها و diff نهایی از خود مخزن.
 
 ### ۱۴.۲. معماری، پیاده‌سازی و کیفیت
 
-- نمودار وابستگی و نتیجه بررسی مرزهای معماری؛
+- نمودارهای وابستگی و نتیجه بررسی مرزهای معماری؛
+- فهرست ADRهای مرتبط با دفترچه، وضعیت هر تصمیم (`OPEN`/`APPROVED`/`REJECTED`/`SUPERSEDED`)، مالک تصمیم، گزینه‌های بررسی‌شده، trade-off، شواهد و تاریخ بازبینی؛ تصمیم باز نباید به‌عنوان انتخاب قطعی تفسیر شود؛
 - schema و ماتریس تنظیمات runtime، precedence، نتایج validation/reload/rollback و رفتار تنظیمات ناشناخته یا deprecated؛
 - نتیجه آزمون‌ها، پوشش و هرگونه تست اجرا‌نشده؛
 - موارد `CONFIRMED`، `INCOMPLETE`، `UNPROVEN`، `CONTRADICTORY` و بدهی فنی.
 
 ### ۱۴.۳. تاب‌آوری، ظرفیت و بازیابی
 
+- ADR انتخاب storage شامل گزینه‌های بررسی‌شده/ردشده، workload و benchmark، failure modeها، trade-offها، مسیر مهاجرت/خروج و نتیجه نمونه عمودی end-to-end؛
 - نتایج سناریوهای خرابی، بازیابی و محدودیت منابع؛
 - نتایج fault injection برای permission denied، disk full، storage unavailable و corruption، همراه با اثبات عدم اعلام موفقیت کاذب و مسیر recovery؛
 - نتایج benchmark و پروفایل منابع همراه با مشخصات محیط، workload، warm-up، مدت اجرا و محدودیت‌های اندازه‌گیری؛
@@ -624,7 +627,7 @@ INF-AC-047 — خطای storage شامل permission denied، disk full، file/da
 
 این گروه فقط شواهد اختصاصی فرایند و داده را فهرست می‌کند؛ شواهد عمومی معماری، امنیت، زنجیره تأمین و آزمون در بخش‌های ۱۴.۲ تا ۱۴.۴ باقی می‌مانند:
 
-- inventory توپولوژی process و مالک supervisor، قراردادهای IPC و نسخه آن‌ها، نمونه پالایش‌شده رخدادهای start/ready/stop/crash/restart با process-instance correlation، نتایج آزمون framing/اندازه/سقف هم‌زمانی/handshake و ناسازگاری نسخه، قطع/اتصال مجدد، close/drain، رد دسترسی شبکه‌ای ناخواسته، process-tree cleanup، crash/restart و graceful/forced shutdown؛
+- inventory توپولوژی process و مالک supervisor/مرجع بیرونی lifecycle، قراردادهای IPC و نسخه آن‌ها، ADR مرز process و transport در صورت کاربرد، نمونه پالایش‌شده رخدادهای start/ready/stop/crash/restart با process-instance correlation، نتایج آزمون framing/اندازه/سقف هم‌زمانی/handshake و ناسازگاری نسخه، قطع/اتصال مجدد، close/drain، رد دسترسی شبکه‌ای ناخواسته، process-tree cleanup، crash/restart و graceful/forced shutdown؛
 - ثبت مالکیت داده و data lineage، schema version، طبقه‌بندی حساسیت، مرجع حقیقت و ماتریس دسترسی؛
 - نگاشت هر artifact آزمون process/IPC و داده به شناسه معیار پذیرش، commit SHA، محیط اجرا و oracle نتیجه.
 
