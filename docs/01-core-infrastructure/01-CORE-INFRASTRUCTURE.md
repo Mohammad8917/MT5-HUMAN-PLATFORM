@@ -598,6 +598,7 @@ INF-AC-048 — Python پایدار 3.13، 3.14 و 3.15 باید در هر ترک
 ### ۱۴.۳. تاب‌آوری، ظرفیت و بازیابی
 
 - ADR انتخاب storage شامل گزینه‌های بررسی‌شده/ردشده، workload و benchmark، failure modeها، trade-offها، مسیر مهاجرت/خروج و نتیجه نمونه عمودی end-to-end؛
+- inventory مالکیت و lineage داده برای همه دسته‌ها، مرجع حقیقت، schema/version، مبدأ/مقصد، مجوز خواندن/نوشتن، retention/deletion و backup scope؛ همراه با نتایج آزمون مثبت/منفی انطباق جریان و دسترسی و اجرای سیاست نگهداری/حذف (INF-AC-034)؛
 - نتایج سناریوهای خرابی، بازیابی و محدودیت منابع؛
 - نتایج fault injection برای permission denied، disk full، storage unavailable و corruption، همراه با اثبات عدم اعلام موفقیت کاذب و مسیر recovery؛
 - نتایج benchmark و پروفایل منابع همراه با مشخصات محیط، workload، warm-up، مدت اجرا و محدودیت‌های اندازه‌گیری؛
